@@ -71,11 +71,17 @@ export default function Contact() {
           </div>
           <h3>CBRO INTERNATIONAL</h3>
           <p className="details-label">Location</p>
-          <p className="details-line">Sialkot, Pakistan</p>
+          <p className="details-line">New Muslim Town, Kotly Behram, Sialkot, Pakistan</p>
           <p className="details-label">Website</p>
           <p className="details-line">cbrointl.com</p>
           <p className="details-label">Email</p>
           <p className="details-line">Info@cbrointl.com</p>
+          <p className="details-label">WhatsApp</p>
+          <p className="details-line">
+            <a href="https://wa.me/923333728888" target="_blank" rel="noreferrer">
+              +92 333 3728888
+            </a>
+          </p>
           <p className="details-note">
             For instrument enquiries, add products to the Enquiry Basket and send one combined
             request, or write to us through this form.

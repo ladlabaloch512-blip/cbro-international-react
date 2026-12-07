@@ -125,8 +125,13 @@ export default function About() {
             </div>
             <h3>CBRO INTERNATIONAL</h3>
             <p className="details-line">cbrointl.com</p>
-            <p className="details-line">Sialkot, Pakistan</p>
+            <p className="details-line">New Muslim Town, Kotly Behram, Sialkot, Pakistan</p>
             <p className="details-line">Info@cbrointl.com</p>
+            <p className="details-line">
+              <a href="https://wa.me/923333728888" target="_blank" rel="noreferrer">
+                WhatsApp: +92 333 3728888
+              </a>
+            </p>
             <p className="details-note">
               Send us your instrument requirements and our team will reply with a quotation.
             </p>
