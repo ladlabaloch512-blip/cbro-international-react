@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useBasket } from '../context/BasketContext.jsx'
 import { navigate } from '../utils/navigate.js'
+import { postEnquiry } from '../utils/api.js'
 
 export default function Basket() {
   const { items, setQty, remove, clear } = useBasket()
@@ -22,6 +23,8 @@ export default function Basket() {
     } catch {
       // original silently ignores storage errors
     }
+    // Send to the PHP backend when available; success UI is unchanged either way.
+    postEnquiry(enquiry)
     setSent(true)
     clear()
     window.scrollTo({ top: 0, behavior: 'smooth' })

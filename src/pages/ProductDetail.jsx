@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import products from '../data/products.json'
 import { useBasket } from '../context/BasketContext.jsx'
+import { useProducts } from '../utils/api.js'
 import { navigate } from '../utils/navigate.js'
 
 // Description cleanup, reproduced exactly from the original bundle (function `Xp`).
@@ -20,6 +20,7 @@ function cleanDescription(text, fallback) {
 }
 
 export default function ProductDetail({ id }) {
+  const products = useProducts()
   const product = products.find((p) => p.id === id) || products[0]
   const { add } = useBasket()
   const [qty, setQty] = useState(1)

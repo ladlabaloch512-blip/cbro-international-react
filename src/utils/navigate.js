@@ -26,9 +26,14 @@ export function navigate(route, anchorId, params) {
   }
 }
 
+import { postMessage } from './api.js'
+
 // Saves a contact/about form message to localStorage, exactly as the
 // original bundle does (function `du`, key "cb16-messages").
-export function saveMessage(values) {
+// Also posts to the PHP API when a backend is available; the localStorage
+// behaviour above is unchanged and remains the fallback.
+export function saveMessage(values, source = 'contact') {
+  postMessage(values, source)
   const entry = { date: new Date().toISOString(), ...values }
   try {
     const existing = JSON.parse(localStorage.getItem('cb16-messages') || '[]')

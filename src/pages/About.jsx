@@ -1,14 +1,34 @@
 import { useState } from 'react'
 import { saveMessage } from '../utils/navigate.js'
+import { useSettings } from '../utils/api.js'
 
-const STANDARDS = [
-  { n: '01', title: 'Fine Materials', text: 'Premium medical-grade steel.' },
-  { n: '02', title: 'Master Craftsmanship', text: 'Expertly hand-finished.' },
-  { n: '03', title: 'Rigorous Testing', text: 'Inspected for absolute performance.' },
-  { n: '04', title: 'Global Trust', text: 'Relied on by dental professionals.' },
-]
+const ABOUT_DEFAULTS = {
+  business_name: 'CBRO INTERNATIONAL',
+  address: 'New Muslim Town, Kotly Behram, Sialkot, Pakistan',
+  website: 'cbrointl.com',
+  email: 'Info@cbrointl.com',
+  whatsapp_number: '+92 333 3728888',
+  whatsapp_link: 'https://wa.me/923333728888',
+  about_intro: 'Premium dental instruments designed for medical precision and lifelong durability.',
+  about_image: 'assets/img/workshop.jpg',
+  about_note: 'Send us your instrument requirements and our team will reply with a quotation.',
+  standard_1_title: 'Fine Materials',
+  standard_1_text: 'Premium medical-grade steel.',
+  standard_2_title: 'Master Craftsmanship',
+  standard_2_text: 'Expertly hand-finished.',
+  standard_3_title: 'Rigorous Testing',
+  standard_3_text: 'Inspected for absolute performance.',
+  standard_4_title: 'Global Trust',
+  standard_4_text: 'Relied on by dental professionals.',
+}
 
 export default function About() {
+  const settings = useSettings(ABOUT_DEFAULTS)
+  const STANDARDS = [1, 2, 3, 4].map((i) => ({
+    n: `0${i}`,
+    title: settings[`standard_${i}_title`],
+    text: settings[`standard_${i}_text`],
+  }))
   const [sent, setSent] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
@@ -25,12 +45,12 @@ export default function About() {
               <br />
               Trusted Everywhere.
             </h1>
-            <p>Premium dental instruments designed for medical precision and lifelong durability.</p>
+            <p>{settings.about_intro}</p>
           </div>
           <div className="about-band-photo reveal">
             <div className="double-frame">
               <img
-                src="assets/img/workshop.jpg"
+                src={settings.about_image}
                 alt="Craftsman hand-finishing a dental instrument in Sialkot"
               />
             </div>
@@ -90,7 +110,7 @@ export default function About() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault()
-                  saveMessage(form)
+                  saveMessage(form, 'about')
                   setSent(true)
                   setForm({ name: '', email: '', message: '' })
                 }}
@@ -123,18 +143,16 @@ export default function About() {
             <div className="logo-plate">
               <img src="assets/img/logo.png" alt="CBRO INTERNATIONAL logo" />
             </div>
-            <h3>CBRO INTERNATIONAL</h3>
-            <p className="details-line">cbrointl.com</p>
-            <p className="details-line">New Muslim Town, Kotly Behram, Sialkot, Pakistan</p>
-            <p className="details-line">Info@cbrointl.com</p>
+            <h3>{settings.business_name}</h3>
+            <p className="details-line">{settings.website}</p>
+            <p className="details-line">{settings.address}</p>
+            <p className="details-line">{settings.email}</p>
             <p className="details-line">
-              <a href="https://wa.me/923333728888" target="_blank" rel="noreferrer">
-                WhatsApp: +92 333 3728888
+              <a href={settings.whatsapp_link} target="_blank" rel="noreferrer">
+                WhatsApp: {settings.whatsapp_number}
               </a>
             </p>
-            <p className="details-note">
-              Send us your instrument requirements and our team will reply with a quotation.
-            </p>
+            <p className="details-note">{settings.about_note}</p>
           </aside>
         </div>
       </section>

@@ -1,6 +1,13 @@
-import products from '../data/products.json'
 import ProductCard from '../components/ProductCard.jsx'
 import { navigate } from '../utils/navigate.js'
+import { useProducts, useSettings } from '../utils/api.js'
+
+const HOME_DEFAULTS = {
+  hero_text:
+    'Manufactured in Sialkot, Pakistan, CBRO INTERNATIONAL crafts world-class dental instruments designed for uncompromising accuracy and lifetimes of use.',
+  hero_image: 'assets/img/hero.jpg',
+  featured_title: 'Selected Instruments',
+}
 
 const CATEGORIES = [
   {
@@ -35,18 +42,19 @@ const CATEGORIES = [
   },
 ]
 
-function firstInCategory(category) {
+function firstInCategory(products, category) {
   return products.find((p) => p.category === category && p.image)
 }
 
-const FEATURED = [
-  firstInCategory('Extraction Forceps'),
-  firstInCategory('Dental Mirrors'),
-  firstInCategory('Orthodontic'),
-  firstInCategory('Periodontal'),
-].filter(Boolean)
-
 export default function Home() {
+  const products = useProducts()
+  const settings = useSettings(HOME_DEFAULTS)
+  const FEATURED = [
+    firstInCategory(products, 'Extraction Forceps'),
+    firstInCategory(products, 'Dental Mirrors'),
+    firstInCategory(products, 'Orthodontic'),
+    firstInCategory(products, 'Periodontal'),
+  ].filter(Boolean)
   return (
     <main>
       <section className="hero wrap">
@@ -54,10 +62,7 @@ export default function Home() {
           <h1>
             THE PINNACLE OF <em>PRECISION</em> IN DENTAL INSTRUMENTATION
           </h1>
-          <p className="hero-body">
-            Manufactured in Sialkot, Pakistan, CBRO INTERNATIONAL crafts world-class dental
-            instruments designed for uncompromising accuracy and lifetimes of use.
-          </p>
+          <p className="hero-body">{settings.hero_text}</p>
           <div className="hero-btns">
             <button className="btn-cobalt" onClick={() => navigate('catalog')}>
               Explore the Catalog
@@ -69,7 +74,7 @@ export default function Home() {
         </div>
         <div className="hero-frame reveal">
           <div className="double-frame">
-            <img src="assets/img/hero.jpg" alt="Precision dental instruments on porcelain blue" />
+            <img src={settings.hero_image} alt="Precision dental instruments on porcelain blue" />
           </div>
         </div>
       </section>
@@ -102,7 +107,7 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap featured reveal">
-        <h2 className="section-title">Selected Instruments</h2>
+        <h2 className="section-title">{settings.featured_title}</h2>
         <div className="title-ornament" aria-hidden="true">
           <span />
           <i />

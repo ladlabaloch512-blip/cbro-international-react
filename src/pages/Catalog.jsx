@@ -1,15 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import products from '../data/products.json'
 import ProductCard from '../components/ProductCard.jsx'
+import { useProducts } from '../utils/api.js'
 
-const CATEGORIES = [...new Set(products.map((p) => p.category))].sort()
 const PAGE_SIZE = 24
-const COUNTS = products.reduce((acc, p) => {
-  acc[p.category] = (acc[p.category] || 0) + 1
-  return acc
-}, {})
 
 export default function Catalog() {
+  const products = useProducts()
+  const CATEGORIES = useMemo(() => [...new Set(products.map((p) => p.category))].sort(), [products])
+  const COUNTS = useMemo(
+    () =>
+      products.reduce((acc, p) => {
+        acc[p.category] = (acc[p.category] || 0) + 1
+        return acc
+      }, {}),
+    [products],
+  )
   const initialCategory = (() => {
     try {
       return JSON.parse(sessionStorage.getItem('cb16-route-params') || '{}').cat || 'All'
