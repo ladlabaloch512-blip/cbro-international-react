@@ -143,3 +143,7 @@ button:active{transform:scale(.98)}
 @keyframes cbroSuccessPulse{0%{box-shadow:0 0 0 0 #1d4e9e2e}100%{box-shadow:0 0 0 16px #1d4e9e00}}
 .submit-btn.sent-pulse{animation:cbroBtnPulse .7s ease}
 @keyframes cbroBtnPulse{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+
+/* Details panel links on dark navy (Snow, 2026-12-07): the WhatsApp link was cobalt blue on the navy panel and unreadable */
+.details-panel a{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.55)}
+.details-panel a:hover{color:var(--porcelain);text-decoration-color:#fff}
