@@ -77,6 +77,28 @@ export function useSettings(defaults) {
   return settings
 }
 
+// SEO: applies the admin-editable site_title / meta_description to the live
+// document head whenever the settings API responds. Without the API (for
+// example the GitHub Pages preview) the static index.html values stay as-is.
+export function useLiveSeo(defaults) {
+  const settings = useSettings(defaults)
+  useEffect(() => {
+    if (settings.site_title) {
+      document.title = settings.site_title
+    }
+    if (settings.meta_description) {
+      let tag = document.querySelector('meta[name="description"]')
+      if (!tag) {
+        tag = document.createElement('meta')
+        tag.setAttribute('name', 'description')
+        document.head.appendChild(tag)
+      }
+      tag.setAttribute('content', settings.meta_description)
+    }
+  }, [settings.site_title, settings.meta_description])
+  return settings
+}
+
 function postJson(path, payload) {
   return fetch(`${API_BASE}/${path}`, {
     method: 'POST',

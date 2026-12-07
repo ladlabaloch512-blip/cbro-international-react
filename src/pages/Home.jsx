@@ -3,6 +3,7 @@ import { navigate } from '../utils/navigate.js'
 import { useProducts, useSettings } from '../utils/api.js'
 
 const HOME_DEFAULTS = {
+  hero_title: 'THE PINNACLE OF PRECISION IN DENTAL INSTRUMENTATION',
   hero_text:
     'Manufactured in Sialkot, Pakistan, CBRO INTERNATIONAL crafts world-class dental instruments designed for uncompromising accuracy and lifetimes of use.',
   hero_image: 'assets/img/hero.jpg',
@@ -46,22 +47,55 @@ function firstInCategory(products, category) {
   return products.find((p) => p.category === category && p.image)
 }
 
-export default function Home() {
-  const products = useProducts()
-  const settings = useSettings(HOME_DEFAULTS)
-  const FEATURED = [
+// Render the admin-editable hero title. The word PRECISION (any case) keeps
+// the original design's italic <em> treatment; any other title renders as
+// plain text in the same H1.
+function renderHeroTitle(title) {
+  const match = /\bprecision\b/i.exec(title)
+  if (!match) return title
+  const before = title.slice(0, match.index)
+  const word = match[0]
+  const after = title.slice(match.index + word.length)
+  return (
+    <>
+      {before}
+      <em>{word}</em>
+      {after}
+    </>
+  )
+}
+
+// Selected Instruments row (always 4 cards): products marked Featured in the
+// admin panel come first, in catalog order; any remaining slots are filled
+// with the original first-in-category picks, skipping duplicates.
+function selectFeatured(products) {
+  const picks = [
     firstInCategory(products, 'Extraction Forceps'),
     firstInCategory(products, 'Dental Mirrors'),
     firstInCategory(products, 'Orthodontic'),
     firstInCategory(products, 'Periodontal'),
-  ].filter(Boolean)
+  ]
+  const seen = new Set()
+  const selected = []
+  for (const product of [...products.filter((p) => p.isFeatured), ...picks]) {
+    if (product && !seen.has(product.id)) {
+      seen.add(product.id)
+      selected.push(product)
+      if (selected.length === 4) break
+    }
+  }
+  return selected
+}
+
+export default function Home() {
+  const products = useProducts()
+  const settings = useSettings(HOME_DEFAULTS)
+  const FEATURED = selectFeatured(products)
   return (
     <main>
       <section className="hero wrap">
         <div className="hero-text reveal">
-          <h1>
-            THE PINNACLE OF <em>PRECISION</em> IN DENTAL INSTRUMENTATION
-          </h1>
+          <h1>{renderHeroTitle(settings.hero_title)}</h1>
           <p className="hero-body">{settings.hero_text}</p>
           <div className="hero-btns">
             <button className="btn-cobalt" onClick={() => navigate('catalog')}>

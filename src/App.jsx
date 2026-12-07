@@ -7,6 +7,15 @@ import ProductDetail from './pages/ProductDetail.jsx'
 import Basket from './pages/Basket.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
+import { useLiveSeo } from './utils/api.js'
+
+// Defaults match the static index.html head exactly; the settings API
+// (admin SEO page) overrides them at runtime when it is reachable.
+const SEO_DEFAULTS = {
+  site_title: 'CBRO INTERNATIONAL | Dental Instruments Manufacturer, Sialkot, Pakistan',
+  meta_description:
+    'CBRO INTERNATIONAL - Dental Instruments Manufacturer in Sialkot, Pakistan. Precision dental instruments catalog and enquiry.',
+}
 
 // Route parsing, reproduced from the original bundle (function `Qo`).
 function getRoute() {
@@ -16,6 +25,7 @@ function getRoute() {
 }
 
 export default function App() {
+  useLiveSeo(SEO_DEFAULTS)
   const [route, setRoute] = useState(getRoute())
 
   useEffect(() => {
