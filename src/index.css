@@ -68,3 +68,8 @@ button:active{transform:scale(.97)}
   .card-tag{font-size:11px;padding:3px 9px}
   .card-btn{padding:9px 6px;font-size:12px;letter-spacing:.07em;white-space:nowrap;overflow:hidden}
 }
+
+/* Category panel overflow fix (Snow, 2026-12-07): panel centres on the full organizer row, not the dropdown button, and the entrance animation keeps the centring transform */
+.cat-select-wrap{position:static}
+@keyframes cbroPanelInFixed{from{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.98)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.cat-panel{left:50%;top:calc(100% + 12px);transform:translateX(-50%);animation:cbroPanelInFixed .28s cubic-bezier(.22,.61,.21,1) both;width:min(680px,94vw)}
