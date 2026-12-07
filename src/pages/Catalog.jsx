@@ -1,9 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import products from '../data/products.json'
 import ProductCard from '../components/ProductCard.jsx'
 
 const CATEGORIES = [...new Set(products.map((p) => p.category))].sort()
 const PAGE_SIZE = 24
+const COUNTS = products.reduce((acc, p) => {
+  acc[p.category] = (acc[p.category] || 0) + 1
+  return acc
+}, {})
 
 export default function Catalog() {
   const initialCategory = (() => {
@@ -17,6 +21,27 @@ export default function Catalog() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState(initialCategory)
   const [visible, setVisible] = useState(PAGE_SIZE)
+  const [catOpen, setCatOpen] = useState(false)
+  const catRef = useRef(null)
+
+  useEffect(() => {
+    const onDoc = (e) => {
+      if (catRef.current && !catRef.current.contains(e.target)) setCatOpen(false)
+    }
+    const onKey = (e) => e.key === 'Escape' && setCatOpen(false)
+    document.addEventListener('mousedown', onDoc)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDoc)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [])
+
+  const chooseCategory = (cat) => {
+    setCategory(cat)
+    setVisible(PAGE_SIZE)
+    setCatOpen(false)
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -60,19 +85,56 @@ export default function Catalog() {
             <path d="m20 20-3.8-3.8" />
           </svg>
         </form>
-        <div className="cat-pills">
-          {['All', ...CATEGORIES].map((cat) => (
+        <div className="cat-organizer" ref={catRef}>
+          <button
+            className={`cat-pill ${category === 'All' ? 'active' : ''}`}
+            onClick={() => chooseCategory('All')}
+          >
+            ALL INSTRUMENTS
+            <span className="cat-count">{products.length}</span>
+          </button>
+          <div className="cat-select-wrap">
             <button
-              key={cat}
-              className={`cat-pill ${category === cat ? 'active' : ''}`}
-              onClick={() => {
-                setCategory(cat)
-                setVisible(PAGE_SIZE)
-              }}
+              className={`cat-select-btn ${catOpen ? 'open' : ''} ${category !== 'All' ? 'has-value' : ''}`}
+              onClick={() => setCatOpen(!catOpen)}
+              aria-expanded={catOpen}
+              aria-haspopup="true"
             >
-              {cat === 'All' ? 'ALL INSTRUMENTS' : cat}
+              <span>{category === 'All' ? 'Browse by Category' : category}</span>
+              <svg
+                className="cat-chevron"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </button>
-          ))}
+            {catOpen && (
+              <div className="cat-panel" role="menu">
+                {CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    className={`cat-option ${category === cat ? 'active' : ''}`}
+                    onClick={() => chooseCategory(cat)}
+                  >
+                    <span className="cat-option-name">{cat}</span>
+                    <span className="cat-count">{COUNTS[cat]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          {category !== 'All' && (
+            <button className="cat-clear" onClick={() => chooseCategory('All')}>
+              Clear filter
+            </button>
+          )}
         </div>
       </div>
       <p className="showing">
@@ -85,8 +147,8 @@ export default function Catalog() {
         </div>
       ) : (
         <div className="product-grid">
-          {filtered.slice(0, visible).map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {filtered.slice(0, visible).map((product, i) => (
+            <ProductCard key={product.id} product={product} index={i} />
           ))}
         </div>
       )}

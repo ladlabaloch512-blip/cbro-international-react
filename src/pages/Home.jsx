@@ -109,8 +109,8 @@ export default function Home() {
           <span />
         </div>
         <div className="product-grid home-grid">
-          {FEATURED.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {FEATURED.map((product, i) => (
+            <ProductCard key={product.id} product={product} index={i} />
           ))}
         </div>
       </section>
