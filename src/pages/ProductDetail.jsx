@@ -88,6 +88,7 @@ export default function ProductDetail({ id }) {
               onMouseLeave={() => setZoomOrigin(null)}
             >
               <img
+                key={product.id}
                 src={product.image}
                 alt={product.name}
                 style={
@@ -152,6 +153,7 @@ export default function ProductDetail({ id }) {
             <article
               key={item.id}
               className="set-card"
+              data-reveal
               onClick={() => {
                 setQty(1)
                 setAdded(false)

@@ -86,7 +86,7 @@ export default function About() {
         <h2 className="section-title">The Standards of Excellence</h2>
         <div className="standards-grid">
           {STANDARDS.map((standard) => (
-            <div className="standard-card" key={standard.n}>
+            <div className="standard-card" key={standard.n} data-reveal>
               <div className="lattice card-lattice" aria-hidden="true" />
               <span className="standard-n">{standard.n}</span>
               <h3>{standard.title}</h3>

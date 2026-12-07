@@ -142,7 +142,7 @@ export default function Catalog() {
           )}
         </div>
       </div>
-      <p className="showing">
+      <p className="showing" data-reveal>
         Showing {Math.min(visible, filtered.length)} of {filtered.length} instruments
       </p>
       {filtered.length === 0 ? (
@@ -158,7 +158,7 @@ export default function Catalog() {
         </div>
       )}
       {visible < filtered.length && (
-        <div className="load-more">
+        <div className="load-more" data-reveal>
           <button className="btn-cobalt" onClick={() => setVisible(visible + PAGE_SIZE)}>
             Load More Instruments
           </button>

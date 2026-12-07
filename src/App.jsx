@@ -8,6 +8,7 @@ import Basket from './pages/Basket.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import { useLiveSeo } from './utils/api.js'
+import { useRevealOnScroll } from './utils/reveal.js'
 
 // Defaults match the static index.html head exactly; the settings API
 // (admin SEO page) overrides them at runtime when it is reachable.
@@ -27,6 +28,9 @@ function getRoute() {
 export default function App() {
   useLiveSeo(SEO_DEFAULTS)
   const [route, setRoute] = useState(getRoute())
+  // Round-2 scroll reveal for [data-reveal] blocks (see utils/reveal.js);
+  // complements the .reveal system below, which is left untouched.
+  useRevealOnScroll(route)
 
   useEffect(() => {
     const onHashChange = () => {

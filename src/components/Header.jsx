@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useBasket } from '../context/BasketContext.jsx'
 import { navigate } from '../utils/navigate.js'
 
@@ -33,9 +33,18 @@ export default function Header({ route }) {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
 
+  // Animation round 2: header gains its shadow / slight shrink on scroll.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
         <div className="header-inner">
           <button className="hamburger" aria-label="Open menu" onClick={() => setOpen(true)}>
             <svg
@@ -81,7 +90,11 @@ export default function Header({ route }) {
             <button className="basket-btn" onClick={() => navigate('basket')}>
               <BasketIcon size={17} />
               {' Enquiry Basket'}
-              {count > 0 ? ` (${count})` : ''}
+              {count > 0 && (
+                <span className="basket-count-pop" key={count}>
+                  {` (${count})`}
+                </span>
+              )}
             </button>
           </nav>
         </div>

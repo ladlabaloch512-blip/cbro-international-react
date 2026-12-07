@@ -60,7 +60,7 @@ export default function Basket() {
             </div>
           )}
           {items.map((item) => (
-            <div className="basket-row" key={item.id}>
+            <div className="basket-row" key={item.id} data-reveal>
               <div className="basket-thumb">
                 <img src={item.image} alt={item.name} />
               </div>
@@ -119,7 +119,11 @@ export default function Basket() {
               Message / Instrument Specifications
               <textarea rows="4" value={form.message} onChange={update('message')} />
             </label>
-            <button type="submit" className="submit-btn" disabled={items.length === 0 && !sent}>
+            <button
+              type="submit"
+              className={`submit-btn${sent ? ' sent-pulse' : ''}`}
+              disabled={items.length === 0 && !sent}
+            >
               SUBMIT ENQUIRY
             </button>
             <p className="quote-note">Our team will reply with a quotation.</p>
